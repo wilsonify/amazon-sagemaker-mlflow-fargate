@@ -62,7 +62,8 @@ if __name__ =='__main__':
         model = RandomForestRegressor(
             n_estimators=args.n_estimators,
             min_samples_leaf=args.min_samples_leaf,
-            n_jobs=-1
+            n_jobs=-1,
+            random_state=0,
         )
 
         model.fit(X_train, y_train)

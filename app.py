@@ -96,13 +96,19 @@ class MLflowStack(Stack):
             id="ARTIFACTBUCKET",
             bucket_name=bucket_name,
             public_read_access=False,
+            versioned=True,
+            enforce_ssl=True,
         )
         # # ==================================================
         # # ================== DATABASE  =====================
         # # ==================================================
         # Creates a security group for AWS RDS
         sg_rds = aws_ec2.SecurityGroup(
-            scope=self, id="SGRDS", vpc=vpc, security_group_name="sg_rds"
+            scope=self,
+            id="SGRDS",
+            vpc=vpc,
+            security_group_name="sg_rds",
+            allow_all_outbound=False,
         )
         # Adds an ingress rule which allows resources in the VPC's CIDR to access the database.
         sg_rds.add_ingress_rule(
@@ -125,6 +131,7 @@ class MLflowStack(Stack):
             ),
             vpc=vpc,
             security_groups=[sg_rds],
+            storage_encrypted=True,
             vpc_subnets=aws_ec2.SubnetSelection(
                 subnet_type=aws_ec2.SubnetType.PRIVATE_ISOLATED
             ),
